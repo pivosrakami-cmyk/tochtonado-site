@@ -20,7 +20,7 @@
 
   /* ---------- nav ---------- */
   nav{display:flex;align-items:center;justify-content:space-between;padding:26px 40px;max-width:1280px;margin:0 auto;}
-  .logo{font-weight:800;font-size:22px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;}
+  .logo{font-weight:800;font-size:22px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);}
   .logo .dot{width:14px;height:14px;border-radius:50%;background:var(--peach);display:inline-block;}
   .navlinks{display:flex;gap:10px;align-items:center;}
   .navlinks a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 16px;border-radius:999px;transition:background .2s;}
@@ -31,12 +31,8 @@
   /* ---------- hero ---------- */
   .hero{max-width:1280px;margin:0 auto;padding:6px 40px 70px;display:flex;flex-direction:column;align-items:center;text-align:center;}
 
-  /* monitor as real photo */
   .stage{position:relative;width:100%;max-width:680px;aspect-ratio:1182/842;margin:0 auto;}
-  /* monitor frame with cut-out screen sits ON TOP and masks the edges */
   .monitor-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;pointer-events:none;}
-
-  /* the website sits BEHIND, generously covering the cut-out hole */
   .screen{
     position:absolute;
     left:20.4%; top:11.5%; width:50.5%; height:51.5%;
@@ -48,26 +44,20 @@
   }
   .screen .before{opacity:1;transform:scale(1);}
   .screen .after{opacity:0;transform:scale(1.06);}
-  /* scanlines + crt curve */
   .screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
     background:repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 2px, transparent 2px 4px);
     mix-blend-mode:multiply;opacity:.55;transition:opacity .6s;}
   .screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
     box-shadow:inset 0 0 40px rgba(0,0,0,.5);}
-
-  /* AFTER state */
   .stage.is-after .screen .before{opacity:0;transform:scale(.96);filter:blur(2px);}
   .stage.is-after .screen .after{opacity:1;transform:scale(1);}
   .stage.is-after .screen::after{opacity:0;}
 
-
-  /* headline */
   .copy{margin-top:30px;}
   .headline{font-size:clamp(40px,7vw,86px);font-weight:800;line-height:.98;letter-spacing:-2px;}
   .headline .accent{background:var(--peach);padding:0 .15em;border-radius:14px;transition:background .4s;}
   .subtitle{margin-top:22px;font-size:clamp(16px,2.2vw,21px);color:#555;max-width:560px;margin-left:auto;margin-right:auto;font-weight:500;}
 
-  /* toggle */
   .toggle-wrap{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;}
   .switch{position:relative;display:inline-flex;margin:0 auto 22px;background:#e4e0d9;border-radius:999px;padding:5px;cursor:pointer;user-select:none;box-shadow:inset 0 2px 5px rgba(0,0,0,.12);}
   .switch span{position:relative;z-index:2;padding:11px 26px;font-weight:700;font-size:15px;border-radius:999px;transition:color .3s;color:#888;}
@@ -80,50 +70,353 @@
   .cta-btn:hover{background:#333;transform:translateY(-2px);}
   .hint{margin-top:26px;font-size:13px;color:#999;letter-spacing:.3px;}
 
+  /* ---------- секции общее ---------- */
+  section{padding:80px 40px;}
+  .section-inner{max-width:1280px;margin:0 auto;}
+  .section-label{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:16px;}
+  .section-title{font-size:clamp(32px,5vw,58px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:14px;}
+  .section-sub{font-size:clamp(16px,1.8vw,19px);color:#555;font-weight:500;max-width:620px;margin-bottom:56px;}
+
+  /* ---------- услуги основные ---------- */
+  #services{background:var(--bg);}
+  .services-main{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:20px;}
+  .services-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+
+  .scard{background:#fff;border-radius:28px;padding:36px 32px;transition:transform .2s, box-shadow .2s;cursor:default;}
+  .scard:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);}
+  .scard.main{padding:44px 40px;}
+  .scard-icon{font-size:36px;margin-bottom:20px;display:block;}
+  .scard-title{font-size:22px;font-weight:800;margin-bottom:10px;letter-spacing:-.4px;}
+  .scard.main .scard-title{font-size:26px;}
+  .scard-desc{font-size:15px;color:#666;line-height:1.6;}
+  .scard-tag{display:inline-block;margin-top:18px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;background:var(--peach);}
+  .scard.extra .scard-tag{background:var(--mint);}
+
+  /* ---------- почему мы ---------- */
+  #why{background:#111;}
+  #why .section-label{color:#666;}
+  #why .section-title{color:#fff;}
+  #why .section-sub{color:#aaa;}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .why-card{background:#1a1a1a;border-radius:24px;padding:36px 30px;}
+  .why-num{font-size:48px;font-weight:800;color:#333;line-height:1;margin-bottom:16px;}
+  .why-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:10px;}
+  .why-text{font-size:15px;color:#888;line-height:1.65;}
+
+  /* ---------- как работаем ---------- */
+  #process{background:var(--bg);}
+  .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .pstep{position:relative;background:#fff;border-radius:24px;padding:32px 28px;}
+  .pstep-num{font-size:13px;font-weight:700;color:#bbb;letter-spacing:1px;margin-bottom:16px;}
+  .pstep-title{font-size:18px;font-weight:800;margin-bottom:8px;}
+  .pstep-text{font-size:14px;color:#777;line-height:1.6;}
+  .pstep::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:22px;color:#ccc;z-index:2;}
+  .pstep:last-child::after{display:none;}
+
+  /* ---------- портфолио ---------- */
+  #portfolio{background:#F0EDE8;}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .pcard{background:#fff;border-radius:24px;overflow:hidden;}
+  .pcard-img{height:200px;background:linear-gradient(135deg,var(--peach),var(--mint));display:flex;align-items:center;justify-content:center;font-size:48px;}
+  .pcard-body{padding:24px;}
+  .pcard-tag{font-size:12px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  .pcard-title{font-size:18px;font-weight:800;margin-bottom:6px;}
+  .pcard-desc{font-size:14px;color:#777;line-height:1.5;}
+  .portfolio-note{text-align:center;margin-top:40px;font-size:15px;color:#999;}
+
+  /* ---------- CTA ---------- */
+  #contact{background:var(--ink);text-align:center;padding:100px 40px;}
+  #contact .section-title{color:#fff;margin-bottom:16px;}
+  #contact .section-sub{color:#aaa;margin:0 auto 40px;}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn-light{background:#fff;color:var(--ink);border:none;font-family:var(--font);font-weight:700;font-size:16px;padding:16px 32px;border-radius:999px;cursor:pointer;transition:transform .15s,opacity .2s;text-decoration:none;display:inline-block;}
+  .btn-light:hover{opacity:.9;transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:#fff;border:2px solid #333;font-family:var(--font);font-weight:700;font-size:16px;padding:14px 32px;border-radius:999px;cursor:pointer;transition:border-color .2s;text-decoration:none;display:inline-block;}
+  .btn-outline:hover{border-color:#666;}
+
+  /* ---------- footer ---------- */
+  footer{background:#0a0a0a;padding:40px;display:flex;align-items:center;justify-content:space-between;max-width:100%;}
+  .footer-inner{max-width:1280px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;}
+  .footer-logo{font-weight:800;font-size:18px;color:#fff;display:flex;align-items:center;gap:8px;}
+  .footer-logo .dot{width:10px;height:10px;border-radius:50%;background:var(--peach);}
+  .footer-copy{font-size:13px;color:#555;}
+  .footer-links{display:flex;gap:20px;}
+  .footer-links a{font-size:13px;color:#555;text-decoration:none;transition:color .2s;}
+  .footer-links a:hover{color:#fff;}
+
+  /* ---------- mobile ---------- */
+  @media(max-width:900px){
+    .services-extra{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:1fr;}
+    .process-steps{grid-template-columns:repeat(2,1fr);}
+    .pstep::after{display:none;}
+    .portfolio-grid{grid-template-columns:1fr;}
+  }
   @media(max-width:640px){
     nav{padding:18px 20px;}
     .navlinks a:not(.cta){display:none;}
     .hero{padding:10px 18px 60px;}
+    section{padding:60px 20px;}
+    .services-main{grid-template-columns:1fr;}
+    .services-extra{grid-template-columns:1fr;}
+    .process-steps{grid-template-columns:1fr;}
+    .footer-inner{flex-direction:column;gap:16px;text-align:center;}
+    .footer-links{justify-content:center;}
   }
 </style>
 </head>
 <body>
-  <nav>
-    <div class="logo"><span class="dot"></span>tochtonado</div>
-    <div class="navlinks">
-      <a href="#">Услуги</a>
-      <a href="#">Работы</a>
-      <a href="#">О нас</a>
-      <a href="#" class="cta">Обсудить проект</a>
-    </div>
-  </nav>
 
-  <section class="hero">
-    <div class="switch" id="switch" data-state="before">
-      <div class="knob"></div>
-      <span class="s-before">Было · 2010</span>
-      <span class="s-after">Стало · 2026</span>
-    </div>
+<!-- НАВИГАЦИЯ -->
+<nav>
+  <a href="#" class="logo"><span class="dot"></span>tochtonado</a>
+  <div class="navlinks">
+    <a href="#services">Услуги</a>
+    <a href="#portfolio">Работы</a>
+    <a href="#why">О нас</a>
+    <a href="#contact" class="cta">Обсудить проект</a>
+  </div>
+</nav>
 
-    <div class="stage" id="stage">
-      <div class="screen">
-        <img class="before" src="assets/before.webp" alt="старый сайт" loading="eager" decoding="async" />
-        <img class="after"  src="assets/after.webp"  alt="новый сайт" loading="eager" decoding="async" />
+<!-- HERO -->
+<section class="hero">
+  <div class="switch" id="switch" data-state="before">
+    <div class="knob"></div>
+    <span class="s-before">Было · 2010</span>
+    <span class="s-after">Стало · 2026</span>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="screen">
+      <img class="before" src="assets/before.webp" alt="старый сайт" loading="eager" decoding="async" />
+      <img class="after"  src="assets/after.webp"  alt="новый сайт" loading="eager" decoding="async" />
+    </div>
+    <img class="monitor-img" src="assets/monitor_cut.webp" alt="ретро монитор" fetchpriority="high" decoding="async" />
+  </div>
+
+  <div class="copy">
+    <h1 class="headline">Точно <span class="accent" id="accent">то, что надо</span>.</h1>
+    <p class="subtitle">Создаём сайты, боты и продвижение — так, чтобы клиенты говорили: «Это точно то, что надо».</p>
+
+    <div class="toggle-wrap">
+      <button class="cta-btn" id="ctaBtn">Показать, что не так с моим сайтом</button>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label">Что мы делаем</p>
+    <h2 class="section-title">Услуги</h2>
+    <p class="section-sub">От создания сайта до полного цифрового присутствия — берём всё под ключ.</p>
+
+    <!-- 4 основные -->
+    <div class="services-main">
+      <div class="scard main">
+        <span class="scard-icon">🖥️</span>
+        <div class="scard-title">Создание сайтов</div>
+        <div class="scard-desc">Разрабатываем современные сайты с нуля — лендинги, корпоративные, интернет-магазины. Быстро, красиво, с адаптацией под мобильные устройства.</div>
+        <span class="scard-tag">Под ключ</span>
       </div>
-      <img class="monitor-img" src="assets/monitor_cut.webp" alt="ретро монитор" fetchpriority="high" decoding="async" />
-    </div>
-
-    <div class="copy">
-      <h1 class="headline">Точно <span class="accent" id="accent">то, что надо</span>.</h1>
-      <p class="subtitle">Превращаем устаревшие сайты в то, что работает. Щёлкни — и увидишь разницу.</p>
-
-      <div class="toggle-wrap">
-        <button class="cta-btn" id="ctaBtn">Показать, что не так с моим сайтом</button>
+      <div class="scard main">
+        <span class="scard-icon">🔄</span>
+        <div class="scard-title">Модернизация старых сайтов</div>
+        <div class="scard-desc">Превращаем устаревшие сайты в эффективные инструменты продаж. Новый дизайн, скорость, удобство — без потери позиций в поиске.</div>
+        <span class="scard-tag">Редизайн</span>
       </div>
-
-      <p class="hint">⌐ прототип hero · переключатель Было / Стало</p>
+      <div class="scard main">
+        <span class="scard-icon">🤖</span>
+        <div class="scard-title">Чат-боты и ИИ-боты</div>
+        <div class="scard-desc">Создаём чат-ботов для Telegram и других платформ. От простых воронок продаж до умных ИИ-ассистентов, которые работают 24/7.</div>
+        <span class="scard-tag">ИИ + автоматизация</span>
+      </div>
+      <div class="scard main">
+        <span class="scard-icon">📱</span>
+        <div class="scard-title">СММ-продвижение</div>
+        <div class="scard-desc">Ведём социальные сети системно: контент-план, дизайн, публикации и аналитика. Строим аудиторию, которая покупает.</div>
+        <span class="scard-tag">Соцсети</span>
+      </div>
     </div>
-  </section>
+
+    <!-- 6 смежных -->
+    <div class="services-extra">
+      <div class="scard extra">
+        <span class="scard-icon">🔍</span>
+        <div class="scard-title">SEO-оптимизация</div>
+        <div class="scard-desc">Выводим сайт в топ поисковых систем. Технический аудит, семантика, контент — долгосрочный органический трафик.</div>
+        <span class="scard-tag">Трафик</span>
+      </div>
+      <div class="scard extra">
+        <span class="scard-icon">🎯</span>
+        <div class="scard-title">Настройка рекламы</div>
+        <div class="scard-desc">Google Ads, Telegram Ads — настраиваем и ведём рекламные кампании с понятными отчётами и окупаемостью.</div>
+        <span class="scard-tag">Реклама</span>
+      </div>
+      <div class="scard extra">
+        <span class="scard-icon">🔗</span>
+        <div class="scard-title">Интеграции с CRM</div>
+        <div class="scard-desc">Подключаем AmoCRM, Bitrix24 и другие системы к вашему сайту и ботам. Все заявки — в одном месте.</div>
+        <span class="scard-tag">Автоматизация</span>
+      </div>
+      <div class="scard extra">
+        <span class="scard-icon">✉️</span>
+        <div class="scard-title">Email-маркетинг</div>
+        <div class="scard-desc">Создаём рассылки и автоворонки, которые греют аудиторию и возвращают клиентов снова и снова.</div>
+        <span class="scard-tag">Воронки</span>
+      </div>
+      <div class="scard extra">
+        <span class="scard-icon">📊</span>
+        <div class="scard-title">Аналитика и отчёты</div>
+        <div class="scard-desc">Настраиваем GA4, Яндекс.Метрику, дашборды. Принимаете решения на основе данных, а не догадок.</div>
+        <span class="scard-tag">Данные</span>
+      </div>
+      <div class="scard extra">
+        <span class="scard-icon">🛡️</span>
+        <div class="scard-title">Техподдержка сайтов</div>
+        <div class="scard-desc">Следим за работой сайта, обновляем, устраняем ошибки. Ваш сайт работает без сбоев — мы на страже.</div>
+        <span class="scard-tag">Поддержка</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОЧЕМУ МЫ -->
+<section id="why">
+  <div class="section-inner">
+    <p class="section-label">Почему tochtonado</p>
+    <h2 class="section-title" style="color:#fff">Именно то,<br>что надо бизнесу</h2>
+    <p class="section-sub" style="color:#aaa">Мы не делаем «примерно нормально». Наш стандарт — клиент говорит «это точно то, что нам было нужно».</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-title">Результат, а не процесс</div>
+        <div class="why-text">Нас интересует не красивый отчёт, а реальные заявки, продажи и рост. Метрики согласуем до старта работ.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-title">Всё в одном месте</div>
+        <div class="why-text">Сайт, боты, реклама, контент — ведём комплексно. Не нужно искать пять разных подрядчиков и объяснять каждому с нуля.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-title">Честные сроки и цены</div>
+        <div class="why-text">Называем стоимость и дату сдачи до начала работ. Не поднимаем цену в процессе и не сдвигаем дедлайны без причины.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-title">Работаем с малым бизнесом</div>
+        <div class="why-text">Понимаем ваши ограничения и задачи. Предлагаем решения под реальный бюджет — без лишних «фишек» и раздутых смет.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <div class="why-title">Современный стек</div>
+        <div class="why-text">Используем актуальные инструменты — от n8n-автоматизаций до ИИ-ботов. Ваш бизнес получает технологии уровня крупных компаний.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <div class="why-title">На связи после сдачи</div>
+        <div class="why-text">Не исчезаем после запуска. Поддерживаем, дорабатываем и отвечаем на вопросы — потому что нам важен долгосрочный результат.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАК РАБОТАЕМ -->
+<section id="process">
+  <div class="section-inner">
+    <p class="section-label">Процесс</p>
+    <h2 class="section-title">Как мы работаем</h2>
+    <p class="section-sub">Четыре шага от задачи до результата — прозрачно и без сюрпризов.</p>
+
+    <div class="process-steps">
+      <div class="pstep">
+        <div class="pstep-num">Шаг 01</div>
+        <div class="pstep-title">Разбор задачи</div>
+        <div class="pstep-text">Слушаем вас, изучаем бизнес и конкурентов. Формулируем цель и метрику успеха.</div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">Шаг 02</div>
+        <div class="pstep-title">Предложение и план</div>
+        <div class="pstep-text">Готовим решение с понятной ценой и сроками. Никаких скрытых платежей.</div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">Шаг 03</div>
+        <div class="pstep-title">Разработка</div>
+        <div class="pstep-text">Работаем итерациями, показываем промежуточный результат и собираем обратную связь.</div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">Шаг 04</div>
+        <div class="pstep-title">Запуск и поддержка</div>
+        <div class="pstep-text">Сдаём проект, обучаем если нужно и остаёмся на связи после старта.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОРТФОЛИО -->
+<section id="portfolio">
+  <div class="section-inner">
+    <p class="section-label">Наши работы</p>
+    <h2 class="section-title">Портфолио</h2>
+    <p class="section-sub">Скоро здесь появятся наши проекты. Пока можно написать нам напрямую — покажем примеры в личной беседе.</p>
+
+    <div class="portfolio-grid">
+      <div class="pcard">
+        <div class="pcard-img">🖥️</div>
+        <div class="pcard-body">
+          <div class="pcard-tag">Сайт</div>
+          <div class="pcard-title">Корпоративный сайт</div>
+          <div class="pcard-desc">Редизайн и переработка сайта под современные стандарты — скорость, мобильность, конверсия.</div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-img">🤖</div>
+        <div class="pcard-body">
+          <div class="pcard-tag">Чат-бот</div>
+          <div class="pcard-title">Telegram-бот для продаж</div>
+          <div class="pcard-desc">Автоматизированная воронка продаж в Telegram с оплатой и уведомлениями для менеджеров.</div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-img">📱</div>
+        <div class="pcard-body">
+          <div class="pcard-tag">СММ</div>
+          <div class="pcard-title">Продвижение в соцсетях</div>
+          <div class="pcard-desc">Комплексное ведение Instagram и Telegram-канала с ростом охватов в 3 раза за 4 месяца.</div>
+        </div>
+      </div>
+    </div>
+    <p class="portfolio-note">Хотите увидеть больше? <a href="#contact" style="color:var(--ink);font-weight:700;">Напишите нам →</a></p>
+  </div>
+</section>
+
+<!-- CTA / КОНТАКТЫ -->
+<section id="contact">
+  <div class="section-inner">
+    <h2 class="section-title">Готовы сделать<br>«точно то, что надо»?</h2>
+    <p class="section-sub">Расскажите о задаче — разберём бесплатно и предложим решение.</p>
+    <div class="cta-row">
+      <a href="https://t.me/tochtonado" class="btn-light">Написать в Telegram</a>
+      <a href="mailto:hello@tochtonado.com" class="btn-outline">Отправить email</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="dot"></span>tochtonado</div>
+    <div class="footer-links">
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Работы</a>
+      <a href="#why">О нас</a>
+      <a href="#contact">Контакты</a>
+    </div>
+    <div class="footer-copy">© 2026 tochtonado</div>
+  </div>
+</footer>
 
 <script>
   const stage  = document.getElementById('stage');
